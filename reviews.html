@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отзывы — cherta_semer</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--text:#17171a;--muted:#62615d;--line:#d9d6ce;--star:#9a6b12}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c0c0e;--text:#f3f1ec;--muted:#a5a39d;--line:#2a2a2e;--star:#e3b866}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 Nunito,"Segoe UI",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:56px 20px}
+h1{font-size:2.4rem;line-height:1.1;margin:0 0 8px}
+p{margin:0}
+.muted{color:var(--muted)}
+article{border-top:1px solid var(--line);padding:24px 0}
+#list{margin:40px 0}
+.stars{color:var(--star);letter-spacing:3px}
+a{display:inline-block;background:var(--text);color:var(--bg);border-radius:99px;padding:12px 28px;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Отзывы клиентов</h1>
+<p class="muted">cherta_semer делает сайты для малого бизнеса.</p>
+<div id="list"></div>
+<a id="write" hidden>Отправить отзыв</a>
+</main>
+<script>
+// 1. Ссылка на ваш мессенджер, например "https://t.me/ваш_ник"
+const CONTACT = "";
+
+// 2. Настоящие отзывы. Добавляйте по одной строке, образец:
+// {name:"Анна", business:"салон цветов", stars:5, text:"Текст отзыва"},
+const REVIEWS = [
+];
+
+const list = document.getElementById("list");
+function add(tag, parent, text, cls){
+  const el = document.createElement(tag);
+  el.textContent = text; if(cls) el.className = cls;
+  parent.appendChild(el); return el;
+}
+if(!REVIEWS.length) add("article", list, "Здесь пока нет отзывов. Первым может стать ваш.");
+REVIEWS.forEach(r => {
+  const a = add("article", list, "");
+  add("p", a, "★".repeat(r.stars), "stars").setAttribute("aria-label", "Оценка " + r.stars + " из 5");
+  add("p", a, r.text);
+  add("p", a, r.name + ", " + r.business, "muted");
+});
+if(CONTACT){ const w = document.getElementById("write"); w.href = CONTACT; w.hidden = false; }
+</script>
+</body>
+</html>
